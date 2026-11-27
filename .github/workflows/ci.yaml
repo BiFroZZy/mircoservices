@@ -28,7 +28,7 @@ jobs:
       - name: Lint
         uses: golangci/golangci-lint-action@v8
         with:
-          version: v1.60.1
+          version: v2.9.0 
 
       - name: Running tests...
         run: go test -v ./...
