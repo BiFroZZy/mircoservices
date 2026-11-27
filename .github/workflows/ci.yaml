@@ -20,7 +20,7 @@ jobs:
         uses: golangci/golangci-lint-action@v8
         with:
           version: v2.9.0
-          working-directory: backend
+          working-directory: ./
 
       - name: Setting up Golang...
         uses: actions/setup-go@v5
