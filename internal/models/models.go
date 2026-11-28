@@ -15,5 +15,4 @@ type Order struct{
 	ID uuid.UUID
 	Date time.Time
 	Description string
-
 }
