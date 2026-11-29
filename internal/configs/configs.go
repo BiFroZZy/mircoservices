@@ -12,7 +12,6 @@ var log = logger.Logger()
 type Config struct{
 	SERVER_PORT string `envconfig:"SERVER_PORT"`
 	DB_URL 		string `envconfig:"DB_URL"`
-
 }
 
 func Load() (*Config,error){

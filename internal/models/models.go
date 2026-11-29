@@ -6,13 +6,14 @@ import (
 )
 
 type User struct{
-	ID uuid.UUID
-	Name string
+	ID 			uuid.UUID
+	Name 		string
+	RegDate 	time.Time
 	Order
 }
 
 type Order struct{
-	ID uuid.UUID
-	Date time.Time
+	ID 			uuid.UUID
+	Date 		time.Time
 	Description string
 }

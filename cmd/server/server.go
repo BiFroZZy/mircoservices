@@ -29,9 +29,11 @@ func New() (*Server, error){
 }
 
 func (s *Server) Start() (error){
+	s.log.Info().Msg("Starting App!")
 	if err := s.echo.Start(s.cfg.SERVER_PORT); err != nil{
 		s.log.Err(err).Msg("Couldn't start server")
 		return err
 	}
 	return nil
 }
+
