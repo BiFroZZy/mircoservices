@@ -1,0 +1,2 @@
+create table orders(id uuid not null primary key, client varchar(50), create_date timestamp default now() not null, description text not null);
+create table users(id uuid not null primary key, name varchar(50) not null, reg_date timestamp default now());
