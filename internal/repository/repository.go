@@ -14,7 +14,7 @@ import (
 )
 
 type Repo struct {
-	pool *pgxpool.Pool
+	Pool *pgxpool.Pool
 	log zerolog.Logger
 }
 
@@ -29,19 +29,18 @@ func NewConn(ctx context.Context) (*Repo, error){
 	if err != nil{
 		return nil, err
 	}
-	if err := pool.Ping(ctx); err != nil{
-		logger.Err(err).Msg("Couldn't ping database")
-		pool.Close()
-		return nil, err
-	}
 	return &Repo{
-		pool: pool,
+		Pool: pool,
 		log: logger,
 	}, nil
 }
 
+func (r *Repo) Close(){
+	r.Pool.Close()
+}
+
 func (r *Repo) AddUser(ctx context.Context, user models.User) (error) {
-	_, err := r.pool.Exec(ctx, "insert into users(id, name, reg_date) values($1, $2, $3);", uuid.New(), user.Name, time.Now())
+	_, err := r.Pool.Exec(ctx, "insert into users(id, name, reg_date) values($1, $2, $3);", uuid.New(), user.Name, time.Now())
 	if err != nil{
 		r.log.Err(err).Msg("Couldn't add user to database")
 		return err
@@ -50,7 +49,7 @@ func (r *Repo) AddUser(ctx context.Context, user models.User) (error) {
 }
 
 func (r *Repo) DeleteUserByID(ctx context.Context, id uuid.UUID) error{
-	_, err := r.pool.Exec(ctx, "delete from users where id=$1", id)
+	_, err := r.Pool.Exec(ctx, "delete from users where id=$1", id)
 	if err != nil{
 		r.log.Err(err).Msg("Couldn't delete user from database")
 		return err
@@ -58,12 +57,8 @@ func (r *Repo) DeleteUserByID(ctx context.Context, id uuid.UUID) error{
 	return nil
 }
 
-func (r *Repo) UpdateUser() {
- // сделаю функцию позже
-}
-
 func (r *Repo) GetUserByID(ctx context.Context, id uuid.UUID) ([]models.User, error){
-	rows, err := r.pool.Query(ctx, "select * from users where id=$1", id)
+	rows, err := r.Pool.Query(ctx, "select * from users where id=$1", id)
 	if err != nil{
 		return nil, err
 	}
