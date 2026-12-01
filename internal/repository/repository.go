@@ -76,3 +76,23 @@ func (r *Repo) GetUserByID(ctx context.Context, id uuid.UUID) ([]models.User, er
 
 	return users, nil
 }
+
+func (r *Repo) GetOrderByID(ctx context.Context, id uuid.UUID) ([]models.Order, error){
+	rows, err := r.Pool.Query(ctx, "select * from orders where id=$1", id)
+	if err != nil{
+		return nil, err
+	}
+	var orders []models.Order
+	for rows.Next(){
+		var order models.Order
+		if err := rows.Scan(&order.ID, &order.Description, &order.Date); err != nil{
+			return nil, err
+		}
+		orders = append(orders, order)
+	}
+	if err := rows.Err(); err !=nil{
+		return nil, err
+	}
+
+	return orders, nil
+}
