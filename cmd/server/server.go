@@ -18,13 +18,9 @@ type Server struct {
 	log 	zerolog.Logger
 }
 
-func New() (*Server, error){
+func New(cfg *configs.Config) (*Server, error){
 	echo := echo.New()
 	logger := logger.Logger()
-	cfg, err := configs.Load()
-	if err != nil{
-		return nil, err 
-	}
 	r, err := repository.NewConn(context.Background())
 	if err != nil{
 		return nil, err 
@@ -39,7 +35,7 @@ func New() (*Server, error){
 
 func (s *Server) Start() (error){
 	s.log.Info().Msg("Starting App!")
-	http.Router(s.echo, s.repo.Pool)
+	http.NewRouter(s.echo, s.repo.Pool)
 	if err := s.echo.Start(s.cfg.SERVER_PORT); err != nil{
 		s.log.Err(err).Msg("Couldn't start server")
 		return err

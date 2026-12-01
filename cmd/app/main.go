@@ -2,11 +2,15 @@ package main
 
 import (
 	"microservices/cmd/server"
-	// "microservices/internal/logger"
+	"microservices/internal/configs"
 )
 
 func main() {
-	srv, err := server.New()
+	cfg, err := configs.Load()
+	if err != nil{
+		return 
+	}
+	srv, err := server.New(cfg)
 	if err != nil{
 		return
 	}
