@@ -9,11 +9,11 @@ type User struct{
 	ID 			uuid.UUID
 	Name 		string
 	RegDate 	time.Time
-	Order
 }
 
 type Order struct{
 	ID 			uuid.UUID
+	Name 		string
 	Date 		time.Time
 	Description string
 }
