@@ -11,7 +11,8 @@ import (
 
 func NewRouter(e *echo.Echo, pool *pgxpool.Pool) {
 	logger := logger.Logger()
-	r, err := repository.NewConn(context.Background())
+	ctx := context.Background()
+	r, err := repository.NewConn(ctx)
 	if err != nil{
 		return 
 	}
@@ -20,6 +21,7 @@ func NewRouter(e *echo.Echo, pool *pgxpool.Pool) {
 	h := &handler{
 		log: logger,
 		repo: r,
+		ctx: ctx,
 	}
 	users := e.Group("/users")
 	admin := e.Group("/admin")
