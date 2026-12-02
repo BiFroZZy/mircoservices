@@ -1,6 +1,8 @@
 package http
 
 import (
+	"context"
+	"microservices/internal/logger"
 	"microservices/internal/repository"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -8,11 +10,19 @@ import (
 )
 
 func NewRouter(e *echo.Echo, pool *pgxpool.Pool) {
+	logger := logger.Logger()
+	r, err := repository.NewConn(context.Background())
+	if err != nil{
+		return 
+	}
 	e.GET("/healthz", Healthz)
 	e.GET("/readyz", Readyz(pool))
-
+	h := &handler{
+		log: logger,
+		repo: r,
+	}
 	users := e.Group("/users")
 	admin := e.Group("/admin")
-	users.GET("/get-order", repository.Get)
-	admin.GET("/get-user",  )
+	users.GET("/get-order", h.getOrder)
+	admin.GET("/get-user",  h.getUser)
 }
