@@ -18,6 +18,7 @@ func Readyz(pool *pgxpool.Pool) echo.HandlerFunc{
 		ctx, cancel := context.WithTimeout(c.Request().Context(), 4*time.Second)
 		defer cancel()
 		if err := pool.Ping(ctx); err !=nil{
+			
 			return c.JSON(http.StatusServiceUnavailable, map[string]string{"status":"unavailable"})
 		}
 		return c.JSON(http.StatusOK, map[string]string{"status":"ready"})
