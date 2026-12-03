@@ -3,3 +3,5 @@
 .env.example
 *.md
 .env
+Dockerfile
+docker-compose.*
