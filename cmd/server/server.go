@@ -13,7 +13,7 @@ import (
 
 type Server struct {
 	echo 	*echo.Echo
-	cfg 	configs.Config
+	cfg 	*configs.Config
 	repo 	*repository.Repo
 	log 	zerolog.Logger
 }
@@ -21,13 +21,14 @@ type Server struct {
 func New(cfg *configs.Config) (*Server, error){
 	echo := echo.New()
 	logger := logger.Logger()
-	r, err := repository.NewConn(context.Background())
+	r, err := repository.NewConn(context.Background(), cfg)
 	if err != nil{
+		logger.Err(err).Msg("Error occured while creating new connection to database")
 		return nil, err 
 	}
 	return &Server{
 		echo: 	echo,
-		cfg:	*cfg,
+		cfg:	cfg,
 		repo: 	r,
 		log:	logger,
 	}, nil
@@ -35,8 +36,9 @@ func New(cfg *configs.Config) (*Server, error){
 
 func (s *Server) Start() (error){
 	s.log.Info().Msg("Starting App!")
-	http.NewRouter(s.echo, s.repo.Pool)
-	if err := s.echo.Start(s.cfg.SERVER_PORT); err != nil{
+
+	http.NewRouter(s.echo, s.repo.Pool, s.cfg, s.repo)
+	if err := s.echo.Start(":"+s.cfg.SERVER_PORT); err != nil{
 		s.log.Err(err).Msg("Couldn't start server")
 		return err
 	}

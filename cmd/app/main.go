@@ -3,18 +3,20 @@ package main
 import (
 	"microservices/cmd/server"
 	"microservices/internal/configs"
+	"microservices/internal/logger"
 )
 
 func main() {
+	log := logger.Logger()
 	cfg, err := configs.Load()
 	if err != nil{
-		return 
+		log.Err(err).Msg("Error while cfg")
 	}
 	srv, err := server.New(cfg)
 	if err != nil{
-		return
+		log.Err(err).Msg("Error while init server")
 	}
 	if err := srv.Start(); err!=nil{
-		return
+		log.Err(err).Msg("Error while starting server")
 	}
 }
