@@ -1,13 +1,9 @@
 package configs
 
 import (
-	"microservices/internal/logger"
-
 	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
 )
-
-var log = logger.Logger()
 
 type Config struct{
 	SERVER_PORT 	string `envconfig:"SERVER_PORT" default:"8080"`
@@ -21,11 +17,9 @@ type Config struct{
 func Load() (*Config,error){
 	var cfg Config
 	if err := godotenv.Load();err != nil {
-		log.Err(err).Msg("Error loading .env file")
 		return nil, err
 	}
 	if err := envconfig.Process("", &cfg);err !=nil{
-		log.Err(err).Msg("Error loading .env file")
 		return nil, err
 	}
 	return &cfg, nil
