@@ -13,6 +13,7 @@ import (
 func Logger() zerolog.Logger{
 	option := zerolog.ConsoleWriter{
 		Out:        os.Stderr,
+		NoColor: 	true,
 		TimeFormat: time.RFC3339,
 		FormatLevel: func(i interface{}) string {
 			return strings.ToUpper(fmt.Sprintf("[%s]", i))
