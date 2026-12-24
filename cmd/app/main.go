@@ -10,7 +10,7 @@ func main() {
 	log := logger.Logger()
 	cfg, err := configs.Load()
 	if err != nil{
-		log.Err(err).Msg("Error while cfg")
+		log.Err(err).Msg("Error while loading configs")
 	}
 	srv, err := server.New(cfg)
 	if err != nil{
@@ -19,4 +19,5 @@ func main() {
 	if err := srv.Start(); err!=nil{
 		log.Err(err).Msg("Error while starting server")
 	}
+	log.Info().Msg("App Started")
 }
